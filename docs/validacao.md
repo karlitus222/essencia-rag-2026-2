@@ -58,6 +58,10 @@ A interface foi aberta no navegador do Codex. Foram conferidos a página inicial
 
 A busca pode recuperar algum trecho pouco relevante além do principal, se ultrapassar o limite mínimo. O modelo deve ignorá-lo quando não sustenta a resposta. As referências permanecem visíveis para conferência; isso não elimina a possibilidade de erro factual.
 
-## Etapa pendente
+## Revisão de 30/11/2026
 
-O vídeo demonstrativo e o envio final na Plataforma A continuam pendentes. O usuário pediu deixar os vídeos por último. O código funcional não foi apresentado como uma entrega final concluída.
+Oito testes de integração repetidos com Qdrant e Ollama reais: **8 aprovados em 39,449 segundos**. A indexação preservou a coleção e a contagem de 13 pontos. As quatro consultas do vídeo foram executadas na interface: mochila por paráfrase, capacidade e preço da garrafa, pergunta fora do domínio e característica não documentada do fone. A resposta da garrafa retornou 500 ml, R$ 59,90 e fonte F1; a pergunta sobre Júpiter apresentou 0 trechos e geração de 0,0 s; o exemplo do fone reconheceu a ausência da duração de bateria.
+
+Durante a primeira captura, ocorreu uma falha de serialização Protobuf no servidor Streamlit. A interface foi reiniciada com `PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python` e recarregamento de arquivos desativado. As consultas seguintes foram concluídas sem essa falha. O iniciador `executar.py` reproduz essas opções e define a pasta de trabalho.
+
+A demonstração foi editada com capturas reais, legendas e narração sintética identificada. O vídeo não é uma gravação contínua em tempo real: ações e esperas foram condensadas. Consulte [docs/demonstracao.md](demonstracao.md). Publicação de arquivos e envio na Plataforma A são etapas distintas; esta verificação técnica não é recibo de entrega.

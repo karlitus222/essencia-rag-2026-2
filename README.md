@@ -4,6 +4,10 @@ Assistente para consultar produtos e orientações de atendimento de uma loja fi
 
 Projeto de Banco de Dados · composição da 3ª nota · 2026/2.
 
+**[Vídeo demonstrativo — funcionamento, busca vetorial e RAG](https://github.com/karlitus222/essencia-rag-2026-2/releases/download/rag-demonstracao-2026-2/Demonstracao_Essencia_RAG.mp4)**
+
+O vídeo usa capturas reais das consultas, montagem editada, legendas e narração sintética identificada. As instruções e os exemplos estão em [docs/demonstracao.md](docs/demonstracao.md).
+
 ## Objetivo
 
 Transformar os guias da loja em uma base consultável por significado. Uma pergunta como “quero carregar meu computador nas costas” pode localizar a ficha da Mochila Urbana sem depender da ocorrência exata da palavra pesquisada no documento.
@@ -39,10 +43,12 @@ docker compose up -d
 docker compose exec -T ollama ollama pull qwen3-embedding:0.6b
 docker compose exec -T ollama ollama pull qwen3:1.7b
 python rag.py indexar
-python -m streamlit run app.py
+python executar.py
 ```
 
 No Windows, `./preparar.ps1` reúne o início dos serviços, o download dos modelos e a indexação. Execute depois de instalar as dependências e ativar o ambiente virtual. Se o serviço ainda estiver iniciando, aguarde a inicialização e repita a preparação.
+
+O iniciador `executar.py` abre o Streamlit na pasta correta e usa a implementação Python do Protobuf. Essa opção contornou uma falha de serialização observada no ambiente Windows da demonstração. O recarregamento automático de arquivos fica desativado; após alterar o código, encerre a interface com `Ctrl+C` e execute o comando novamente. A atualização dos guias continua disponível pelo botão da interface.
 
 Abra **http://127.0.0.1:8508**. A interface permite perguntar, consultar os documentos e visualizar o fluxo RAG. O botão **Preparar base / Atualizar base** também executa a indexação. Para conferir o banco, abra **http://127.0.0.1:6336/dashboard**.
 
@@ -84,6 +90,7 @@ As variáveis `QDRANT_URL`, `OLLAMA_URL`, `EMBEDDING_MODEL` e `CHAT_MODEL` permi
 
 ```text
 app.py                 interface, conversa e inspeção das fontes
+executar.py            iniciador da interface local
 rag.py                 indexação, busca semântica e geração
 conhecimento/          guias e fichas dos produtos
 compose.yaml           banco e servidor de modelos
@@ -116,4 +123,4 @@ O [roteiro da demonstração](docs/roteiro-demonstracao.md) orienta a apresenta�
 - [Qwen3 Embedding: repositório e instruções de recuperação](https://github.com/QwenLM/Qwen3-Embedding).
 - [Streamlit: AppTest](https://docs.streamlit.io/develop/api-reference/app-testing/st.testing.v1.apptest).
 
-O vídeo demonstrativo será acrescentado após a gravação. A preparação do código não equivale ao envio final da atividade.
+O vídeo e o pacote de código estão na [release de demonstração](https://github.com/karlitus222/essencia-rag-2026-2/releases/tag/rag-demonstracao-2026-2). Para a atividade, informe o link deste repositório e o link do vídeo na Plataforma A.

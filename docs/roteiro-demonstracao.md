@@ -1,6 +1,6 @@
 # Roteiro para a demonstração
 
-O vídeo fica para a etapa final. Este roteiro descreve somente ações que podem ser demonstradas com os serviços locais; não utiliza respostas gravadas para simular uma chamada ao modelo.
+Este roteiro descreve ações demonstradas com os serviços locais. O [vídeo editado](demonstracao.md) reúne capturas das consultas reais; não utiliza respostas gravadas para simular uma chamada ao modelo na aplicação.
 
 1. Apresentar a finalidade: uma central de ajuda para uma loja fictícia, com consulta a guias próprios. Mostrar que não é uma consulta livre à internet ou ao estoque real.
 2. Abrir **Conheça a base** e consultar a ficha da Garrafa Essencial. Mostrar a capacidade, o preço do catálogo inicial e as características que não foram informadas.
@@ -13,6 +13,6 @@ O vídeo fica para a etapa final. Este roteiro descreve somente ações que pode
 9. Perguntar: **Quantas horas dura a bateria do Fone Studio?** Mostrar que a ficha não documenta a duração, embora a pergunta encontre o produto correto.
 10. Apresentar o README, as instruções de execução e os testes. Explicar que referências válidas não garantem ausência de erro e que os guias são fictícios.
 
-Antes de gravar, iniciar o Docker e executar `python -m streamlit run app.py`. Se os documentos mudaram, atualizar o índice. Uma primeira consulta pode demorar mais por causa do carregamento do modelo na CPU.
+Antes de demonstrar, iniciar o Docker e executar `python executar.py`. Se os documentos mudaram, atualizar o índice. Uma primeira consulta pode demorar mais por causa do carregamento do modelo na CPU.
 
-Após a gravação, acrescentar o link do vídeo no README e entregar no Gennera o link do GitHub e o link do vídeo, conforme o enunciado. Não enviar a atividade como concluída sem esses dois links.
+O link do vídeo consta no README. A entrega na Plataforma A exige o link do GitHub e o link do vídeo demonstrativo.
